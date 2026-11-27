@@ -1,20 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GoVibez</title>
-    <link rel="stylesheet" href="./css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <title>Book Your Trip - GoVibez</title>
+    <meta name="description" content="Book your travel package with GoVibez.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
-    <h1>BookingPage-GoVibez</h1>
 
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
-        crossorigin="anonymous"></script>
+    <!-- Page Loader -->
+    <div id="pageLoader">
+        <i class="fa-solid fa-plane-departure loader-plane"></i>
+        <p class="mt-3 text-primary fw-bold">Loading GoVibez...</p>
+    </div>
 
-        <script src="./js/script.js"></script>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fa-solid fa-plane-departure"></i> GoVibez
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destination.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div id="navUserArea"></div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header -->
+    <section class="page-header text-center">
+        <div class="container">
+            <h1 class="fw-bold mb-2"><i class="fa-solid fa-ticket me-2"></i>Book Your Trip</h1>
+            <p class="mb-0 opacity-75">Fill the form below and get instant booking confirmation</p>
+        </div>
+    </section>
+
+    <div class="container pb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- Booking Form -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <form id="bookingForm" novalidate>
+
+                            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-user me-2"></i>Your Details</h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="bookingName" placeholder="Enter your full name">
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="bookingEmail" placeholder="you@example.com">
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Mobile Number <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="bookingMobile" placeholder="10-digit mobile number">
+                                    <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Number of Travellers <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="bookingTravellers" min="1" max="20" value="1">
+                                    <div class="invalid-feedback">Travellers must be between 1 and 20.</div>
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold text-primary mt-4 mb-3"><i class="fa-solid fa-map me-2"></i>Trip Details</h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Select Destination <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="bookingDestination" required>
+                                        <option value="" disabled selected>Choose a destination</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Select Package (optional)</label>
+                                    <select class="form-select" id="bookingPackage">
+                                        <option value="none" selected>No package - destination only</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Travel Date <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="bookingDate">
+                                    <div class="invalid-feedback">Please select a valid future travel date.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Special Requests</label>
+                                    <input type="text" class="form-control" id="bookingNotes" placeholder="e.g. vegetarian meals, wheelchair access">
+                                </div>
+                            </div>
+
+                            <!-- Price Summary -->
+                            <div class="booking-summary-box p-3 mb-4">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">Price / Person</small>
+                                        <strong class="text-primary fs-5" id="pricePerPerson">₹0</strong>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">Travellers</small>
+                                        <strong class="text-primary fs-5" id="summaryTravellers">1</strong>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted d-block">Total Amount</small>
+                                        <strong class="text-success fs-5" id="totalAmount">₹0</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-lg w-100">
+                                <i class="fa-solid fa-check me-2"></i>Confirm Booking
+                            </button>
+                            <p class="text-muted small text-center mt-2 mb-0">
+                                <i class="fa-solid fa-lock me-1"></i>Demo booking - no payment required. Data is saved locally.
+                            </p>
+                        </form>
+
+                        <!-- Booking Success Message -->
+                        <div id="bookingSuccess" class="text-center d-none">
+                            <div class="my-4">
+                                <i class="fa-solid fa-circle-check text-success" style="font-size: 4rem;"></i>
+                            </div>
+                            <h3 class="fw-bold text-success">Booking Confirmed!</h3>
+                            <p class="text-muted">Thank you! Your booking has been successfully created.</p>
+                            <div class="booking-summary-box p-3 my-3 text-start">
+                                <p class="mb-1"><strong>Booking ID:</strong> <span class="text-primary" id="bookingIdDisplay"></span></p>
+                                <p class="mb-1"><strong>Destination:</strong> <span id="successDestination"></span></p>
+                                <p class="mb-1"><strong>Package:</strong> <span id="successPackage"></span></p>
+                                <p class="mb-1"><strong>Travel Date:</strong> <span id="successDate"></span></p>
+                                <p class="mb-1"><strong>Travellers:</strong> <span id="successTravellers"></span></p>
+                                <hr>
+                                <p class="mb-0"><strong>Total Paid:</strong> <span class="text-success fw-bold" id="totalAmountSuccess"></span></p>
+                            </div>
+                            <p class="text-muted small">A confirmation has been saved. You can view it in "My Bookings" below or in your account.</p>
+                            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                <button class="btn btn-primary" id="bookAnotherBtn">
+                                    <i class="fa-solid fa-plus me-1"></i>Book Another Trip
+                                </button>
+                                <a href="booking.html#bookingHistory" class="btn btn-outline-primary">View My Bookings</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking History -->
+                <div class="card shadow-sm border-0" id="bookingHistory">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-clock-rotate-left me-2"></i>My Booking History</h5>
+                        <div id="bookingHistoryTable"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Start -->
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-plane-departure me-2"></i>GoVibez</h5>
+                    <p class="small">Your trusted travel partner for affordable and memorable trips across India.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="destination.html">Destinations</a></li>
+                        <li class="mb-2"><a href="packages.html">Packages</a></li>
+                        <li class="mb-2"><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="text-white fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="booking.html">My Bookings</a></li>
+                        <li class="mb-2"><a href="account.html">My Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-warning"></i>123 Travel Street, Mumbai, India</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>+91 98765 43210</li>
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-warning"></i>support@govibez.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-clock me-2 text-warning"></i>Mon - Sat: 9 AM - 7 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center small mb-0">&copy; 2026 GoVibez Travel. All rights reserved. | Demo project - data stored locally.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="js/data.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
