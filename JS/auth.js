@@ -12,15 +12,11 @@ const Auth = {
     /* ---------- User storage ---------- */
 
     getUsers: function () {
-        try {
-            return JSON.parse(localStorage.getItem(this.USERS_KEY)) || [];
-        } catch (e) {
-            return [];
-        }
+        return Store.get(this.USERS_KEY, []);
     },
 
     saveUsers: function (users) {
-        localStorage.setItem(this.USERS_KEY, JSON.stringify(users));
+        Store.set(this.USERS_KEY, users);
     },
 
     findUserByEmail: function (email) {
@@ -59,17 +55,13 @@ const Auth = {
         }
         // Store session (without password)
         const session = { id: user.id, name: user.name, email: user.email, mobile: user.mobile };
-        localStorage.setItem(this.SESSION_KEY, JSON.stringify(session));
+        Store.set(this.SESSION_KEY, session);
         return { success: true, message: "Login successful! Welcome, " + user.name };
     },
 
     /* ---------- Session ---------- */
     getSession: function () {
-        try {
-            return JSON.parse(localStorage.getItem(this.SESSION_KEY));
-        } catch (e) {
-            return null;
-        }
+        return Store.get(this.SESSION_KEY, null);
     },
 
     isLoggedIn: function () {
@@ -77,7 +69,26 @@ const Auth = {
     },
 
     logout: function () {
-        localStorage.removeItem(this.SESSION_KEY);
+        Store.remove(this.SESSION_KEY);
+    },
+
+    /* ---------- Update profile (name / mobile) ---------- */
+    updateProfile: function (name, mobile) {
+        const session = this.getSession();
+        if (!session) return { success: false, message: "Not logged in." };
+        session.name = name.trim();
+        session.mobile = mobile.trim();
+        Store.set(this.SESSION_KEY, session);
+
+        // Also update stored user record
+        const users = this.getUsers();
+        const u = users.find(function (x) { return x.id === session.id; });
+        if (u) {
+            u.name = session.name;
+            u.mobile = session.mobile;
+            this.saveUsers(users);
+        }
+        return { success: true, message: "Profile updated successfully." };
     },
 
     /* ---------- Navbar user UI ---------- */

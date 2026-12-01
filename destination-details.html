@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>(function(){var t=localStorage.getItem("cc_theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination Details - GoVibez</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Page Loader -->
+    <div id="pageLoader">
+        <i class="fa-solid fa-plane-departure loader-plane"></i>
+        <p class="mt-3 fw-bold" style="color: var(--gv-primary-text)">Loading GoVibez...</p>
+    </div>
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-dark gv-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-plane-departure"></i> GoVibez
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destination.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 ms-lg-3">
+                    <a href="account.html#wishlist" class="nav-icon-btn position-relative" title="My Wishlist" aria-label="My Wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                        <span id="wishCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="display:none;font-size:.62rem">0</span>
+                    </a>
+                    <button class="nav-icon-btn" data-theme-toggle type="button" title="Toggle dark/light mode" aria-label="Toggle dark and light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div id="navUserArea"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <!-- Content rendered by JS -->
+        <div id="destDetailsContent">
+            <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading destination...</p></div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-body p-2 text-center position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img id="lightboxImg" src="" class="img-fluid rounded" alt="Destination photo" style="max-height:75vh">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Start -->
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-plane-departure me-2"></i>GoVibez</h5>
+                    <p class="small">Your trusted travel partner for affordable and memorable trips across India.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="destination.html">Destinations</a></li>
+                        <li class="mb-2"><a href="packages.html">Packages</a></li>
+                        <li class="mb-2"><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="text-white fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="booking.html">My Bookings</a></li>
+                        <li class="mb-2"><a href="account.html">My Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-warning"></i>123 Travel Street, Mumbai, India</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>+91 98765 43210</li>
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-warning"></i>support@govibez.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-clock me-2 text-warning"></i>Mon - Sat: 9 AM - 7 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center small mb-0">&copy; 2026 GoVibez Travel. All rights reserved. | Demo project - data stored locally.</p>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/comparison.js"></script>
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id");
+            const d = id ? getDestinationById(id) : null;
+            const container = document.getElementById("destDetailsContent");
+
+            if (!d) {
+                container.innerHTML =
+                    '<div class="empty-state"><i class="fa-solid fa-map-pin"></i>' +
+                    '<h4>Destination not found</h4><p>The destination you are looking for does not exist.</p>' +
+                    '<a href="destination.html" class="btn btn-primary">Browse Destinations</a></div>';
+                document.title = "Destination Not Found - GoVibez";
+                return;
+            }
+
+            document.title = d.name + " - GoVibez";
+            Booking.addRecentlyViewed(d.id);
+
+            const pkgs = getPackagesForDestination(d.name);
+            const gallery = (d.gallery && d.gallery.length ? d.gallery : [d.image]);
+
+            let galleryHtml = "";
+            gallery.forEach(function (img, i) {
+                galleryHtml +=
+                    "<div class='col-12 col-md-4 mb-3'>" +
+                    "<img src='" + img + "' class='img-fluid rounded-3 shadow-sm w-100 dest-gallery-img' data-full='" + img + "' alt='" + d.name + " photo " + (i + 1) + "' loading='lazy' decoding='async'>" +
+                    "</div>";
+            });
+
+            const attractions = d.attractions.map(function (a) {
+                return "<span class='badge bg-light text-dark border me-1 mb-1 p-2'><i class='fa-solid fa-location-dot text-primary me-1'></i>" + escapeHtml(a) + "</span>";
+            }).join("");
+
+            const thingsToDo = d.thingsToDo.map(function (t) {
+                return "<li class='mb-2'><i class='fa-solid fa-circle-check text-success me-2'></i>" + escapeHtml(t) + "</li>";
+            }).join("");
+
+            const tips = (d.tips || []).map(function (t) {
+                return "<li class='mb-2'><i class='fa-solid fa-lightbulb text-warning me-2'></i>" + escapeHtml(t) + "</li>";
+            }).join("");
+
+            // Estimated budget: 5-day trip for 2 people based on starting price
+            const estBudget = d.startingPrice * 2 * 5 * 0.75;
+            const budgetHtml =
+                "<div class='booking-summary-box p-3 mb-3'>" +
+                "<small class='text-muted d-block mb-2'><i class='fa-solid fa-sack-dollar me-1'></i>Estimated Budget (2 people, 5 days)</small>" +
+                "<div class='d-flex justify-content-between'><span>Starting price</span><strong>" + formatINR(d.startingPrice) + "/person</strong></div>" +
+                "<div class='d-flex justify-content-between'><span>Estimated total</span><strong class='text-success'>~" + formatINR(Math.round(estBudget)) + "</strong></div>" +
+                "</div>";
+
+            const reviews = d.reviewsList.map(function (r) {
+                let stars = "";
+                for (let i = 1; i <= 5; i++) stars += i <= r.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
+                return "<div class='mb-3 pb-3 border-bottom'>" +
+                    "<div class='d-flex justify-content-between align-items-center mb-1'>" +
+                    "<strong>" + escapeHtml(r.name) + "</strong>" +
+                    "<span class='stars' style='font-size:.85rem'>" + stars + "</span></div>" +
+                    "<p class='text-muted mb-0 small'>" + escapeHtml(r.text) + "</p></div>";
+            }).join("");
+
+            const pkgCards = pkgs.length ? pkgs.map(function (p) {
+                return packageCardHtml(p);
+            }).join("") :
+                "<div class='col-12'><div class='empty-state'><p>No packages available for this destination yet. <a href='booking.html?dest=" + d.id + "'>Book a custom trip</a> instead.</p></div></div>";
+
+            // Nearby destinations: same category, excluding self, top 3 by popularity
+            const nearby = DESTINATIONS
+                .filter(function (x) { return x.id !== d.id && x.category === d.category; })
+                .sort(function (a, b) { return b.popularity - a.popularity; })
+                .slice(0, 3);
+            const nearbyHtml = nearby.length ?
+                "<h4 class='fw-bold mb-3'><i class='fa-solid fa-map-location-dot me-2'></i>Similar Destinations</h4>" +
+                "<div class='row'>" + nearby.map(function (n) { return destinationCardHtml(n); }).join("") + "</div>" : "";
+
+            container.innerHTML =
+                "<div class='row'>" +
+                "<div class='col-lg-8'>" +
+                // Hero image + title
+                "<div class='position-relative rounded-4 overflow-hidden mb-4' style='height:340px'>" +
+                "<img src='" + gallery[0] + "' class='w-100 h-100' style='object-fit:cover' alt='" + d.name + "' fetchpriority='high'>" +
+                "<div class='position-absolute bottom-0 start-0 w-100 p-4' style='background:linear-gradient(transparent,rgba(8,25,55,.85))'>" +
+                "<h2 class='text-white fw-bold mb-1'>" + escapeHtml(d.name) + ", " + escapeHtml(d.state) + "</h2>" +
+                "<div>" + starsHtml(d.rating) + " <span class='text-white small'>" + d.rating + " (" + d.reviews + " reviews)</span> " +
+                "<span class='badge bg-warning text-dark ms-2'><i class='fa-solid fa-tag me-1'></i>" + categoryLabel(d.category) + "</span></div>" +
+                "</div></div>" +
+                // Gallery
+                "<div class='d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2'>" +
+                "<h5 class='fw-bold text-primary mb-0'><i class='fa-solid fa-images me-2'></i>Photo Gallery</h5>" +
+                "<small class='text-muted'><i class='fa-solid fa-up-right-and-down-left-from-center me-1'></i>Click a photo to enlarge</small></div>" +
+                "<div class='row mb-4'>" + galleryHtml + "</div>" +
+                // About
+                "<div class='card shadow-sm border-0 mb-4'><div class='card-body p-4'>" +
+                "<h5 class='fw-bold text-primary mb-3'><i class='fa-solid fa-circle-info me-2'></i>About " + escapeHtml(d.name) + "</h5>" +
+                "<p class='text-muted'>" + escapeHtml(d.description) + "</p>" +
+                "<div class='row g-3 mt-2'>" +
+                "<div class='col-md-6'><div class='booking-summary-box p-3'><small class='text-muted d-block'>Best Time to Visit</small><strong><i class='fa-solid fa-calendar-day text-primary me-1'></i>" + escapeHtml(d.bestTime) + "</strong></div></div>" +
+                "<div class='col-md-6'><div class='booking-summary-box p-3'><small class='text-muted d-block'>Starting Price</small><strong class='text-success'><i class='fa-solid fa-indian-rupee-sign me-1'></i>" + formatINR(d.startingPrice) + " /person</strong></div></div>" +
+                "</div>" + budgetHtml + "</div></div>" +
+                // Attractions & things to do
+                "<div class='row g-4 mb-4'>" +
+                "<div class='col-md-6'><div class='card shadow-sm border-0 h-100'><div class='card-body p-4'>" +
+                "<h6 class='fw-bold text-primary mb-3'><i class='fa-solid fa-location-dot me-2'></i>Top Attractions</h6>" + attractions + "</div></div></div>" +
+                "<div class='col-md-6'><div class='card shadow-sm border-0 h-100'><div class='card-body p-4'>" +
+                "<h6 class='fw-bold text-primary mb-3'><i class='fa-solid fa-list-check me-2'></i>Things To Do</h6><ul class='list-unstyled mb-0'>" + thingsToDo + "</ul></div></div></div>" +
+                "</div>" +
+                // Travel tips
+                "<div class='card shadow-sm border-0 mb-4'><div class='card-body p-4'>" +
+                "<h6 class='fw-bold text-primary mb-3'><i class='fa-solid fa-lightbulb me-2'></i>Travel Tips for " + escapeHtml(d.name) + "</h6>" +
+                "<ul class='list-unstyled mb-0'>" + tips + "</ul></div></div>" +
+                // Reviews
+                "<div class='card shadow-sm border-0 mb-4'><div class='card-body p-4'>" +
+                "<h5 class='fw-bold text-primary mb-3'><i class='fa-solid fa-star me-2'></i>Traveller Reviews</h5>" + reviews + "</div></div>" +
+                // Packages for this destination
+                "<h4 class='fw-bold mb-3'>Packages for " + escapeHtml(d.name) + "</h4>" +
+                "<div class='row'>" + pkgCards + "</div>" +
+                // Similar destinations
+                nearbyHtml +
+                "</div>" +
+                // Sidebar
+                "<div class='col-lg-4'>" +
+                "<div class='card shadow-sm border-0 mb-4' style='position:sticky;top:90px'>" +
+                "<div class='card-body p-4 text-center'>" +
+                "<h5 class='fw-bold mb-3'>Book " + escapeHtml(d.name) + "</h5>" +
+                "<p class='text-muted small'>Starting from <strong class='text-success fs-5'>" + formatINR(d.startingPrice) + "</strong>/person</p>" +
+                "<a href='booking.html?dest=" + d.id + "' class='btn btn-primary w-100 btn-lg mb-2'><i class='fa-solid fa-calendar-check me-2'></i>Book Now</a>" +
+                wishBtnHtml("destination", d.id).replace("wish-btn", "btn btn-outline-danger w-100 wish-btn-static") +
+                "<button type='button' class='btn btn-outline-primary w-100 mt-2 mb-2' id='shareDestBtn'><i class='fa-solid fa-share-nodes me-2'></i>Share</button>" +
+                "<button type='button' class='btn btn-soft w-100 mt-2 mb-2' id='copyLinkBtn'><i class='fa-solid fa-link me-2'></i>Copy Link</button>" +
+                "<a href='packages.html' class='btn btn-soft w-100 mt-2'>View All Packages</a>" +
+                "</div></div>" +
+                "</div>" +
+                "</div>";
+
+            // Convert sidebar wish button to full-width styled button
+            const wb = container.querySelector(".wish-btn-static");
+            if (wb) {
+                wb.classList.remove("position-absolute");
+                wb.style.cssText = "width:100%;height:auto;padding:10px;border-radius:10px;margin-bottom:10px;";
+                wb.innerHTML = (Wishlist.has("destination", d.id) ? '<i class="fa-solid fa-heart me-2"></i>In Wishlist' : '<i class="fa-regular fa-heart me-2"></i>Add to Wishlist');
+            }
+            // Wire wishlist toggle for sidebar button
+            if (wb) {
+                wb.addEventListener("click", function () {
+                    const r = Wishlist.toggle("destination", d.id);
+                    wb.classList.toggle("active", r.added);
+                    wb.innerHTML = r.added ? '<i class="fa-solid fa-heart me-2"></i>In Wishlist' : '<i class="fa-regular fa-heart me-2"></i>Add to Wishlist';
+                    showToast(r.added ? "Added to wishlist!" : "Removed from wishlist.", r.added ? "success" : "info");
+                });
+            }
+
+            // Render package cards (they contain wish/compare buttons handled globally)
+            if (window.syncWishlistButtons) syncWishlistButtons();
+
+            // Lightbox for gallery images
+            const lightboxModal = document.getElementById("lightboxModal");
+            const lightboxImg = document.getElementById("lightboxImg");
+            container.querySelectorAll(".dest-gallery-img").forEach(function (img) {
+                img.style.cursor = "zoom-in";
+                img.addEventListener("click", function () {
+                    lightboxImg.src = img.getAttribute("data-full") || img.src;
+                    lightboxImg.alt = img.alt;
+                    bootstrap.Modal.getOrCreateInstance(lightboxModal).show();
+                });
+            });
+
+            // Share destination (Web Share API with clipboard fallback)
+            const shareBtn = document.getElementById("shareDestBtn");
+            if (shareBtn) {
+                shareBtn.addEventListener("click", function () {
+                    const url = window.location.href;
+                    const title = d.name + " - GoVibez";
+                    const text = "Check out " + d.name + " on GoVibez!";
+                    if (navigator.share) {
+                        navigator.share({ title: title, text: text, url: url }).catch(function () {});
+                    } else {
+                        navigator.clipboard.writeText(url).then(function () {
+                            showToast("Link copied to clipboard!", "success");
+                        }).catch(function () {
+                            showToast("Could not copy link. URL: " + url, "info");
+                        });
+                    }
+                });
+            }
+
+            // Copy link button
+            const copyBtn = document.getElementById("copyLinkBtn");
+            if (copyBtn) {
+                copyBtn.addEventListener("click", function () {
+                    navigator.clipboard.writeText(window.location.href).then(function () {
+                        showToast("Destination link copied!", "success");
+                    }).catch(function () {
+                        showToast("Could not copy link.", "warning");
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

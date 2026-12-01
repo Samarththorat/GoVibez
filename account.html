@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <script>(function(){var t=localStorage.getItem("cc_theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account - GoVibez</title>
@@ -16,139 +17,430 @@
     <!-- Page Loader -->
     <div id="pageLoader">
         <i class="fa-solid fa-plane-departure loader-plane"></i>
-        <p class="mt-3 text-primary fw-bold">Loading GoVibez...</p>
+        <p class="mt-3 fw-bold" style="color: var(--gv-primary-text)">Loading GoVibez...</p>
     </div>
 
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark gv-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">
+            <a class="navbar-brand" href="index.html">
                 <i class="fa-solid fa-plane-departure"></i> GoVibez
             </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="destination.html">Destinations</a></li>
                     <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
                     <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
-                <div id="navUserArea"></div>
+                <div class="d-flex align-items-center gap-2 ms-lg-3">
+                    <a href="account.html#wishlist" class="nav-icon-btn position-relative" title="My Wishlist" aria-label="My Wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                        <span id="wishCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="display:none;font-size:.62rem">0</span>
+                    </a>
+                    <button class="nav-icon-btn" data-theme-toggle type="button" title="Toggle dark/light mode" aria-label="Toggle dark and light mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div id="navUserArea"></div>
+                </div>
             </div>
         </div>
     </nav>
-    <!-- Navbar End -->
 
     <!-- Page Header -->
     <section class="page-header text-center">
         <div class="container">
             <h1 class="fw-bold mb-2"><i class="fa-solid fa-user me-2"></i>My Account</h1>
-            <p class="mb-0 opacity-75">Your profile, bookings and travel history</p>
+            <p class="mb-0 opacity-85">Your dashboard - profile, bookings, wishlist and more</p>
         </div>
     </section>
 
     <div class="container pb-5">
 
-        <!-- Profile Card -->
-        <div class="row justify-content-center mb-4">
-            <div class="col-lg-8">
+        <!-- Guest notice -->
+        <div id="guestNotice" class="alert alert-info text-center d-none">
+            <i class="fa-solid fa-circle-info me-2"></i>You are browsing as a guest.
+            <a href="login.html" class="fw-bold">Login</a> or <a href="signup.html" class="fw-bold">Signup</a> to manage your account.
+        </div>
+
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
                 <div class="card shadow-sm border-0">
                     <div class="card-body p-4 text-center">
-                        <div id="profileLoggedIn">
-                            <div class="avatar-circle"><span id="profileInitial"></span></div>
-                            <h4 class="fw-bold" id="profileName"></h4>
-                            <p class="text-muted mb-1"><i class="fa-solid fa-envelope me-2"></i><span id="profileEmail"></span></p>
-                            <p class="text-muted mb-3"><i class="fa-solid fa-phone me-2"></i><span id="profileMobile"></span></p>
-                            <button class="btn btn-outline-danger btn-sm" id="accountLogoutBtn">
-                                <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
-                            </button>
+                        <div class="avatar-circle"><span id="profileInitial">G</span></div>
+                        <h5 class="fw-bold" id="profileName">Guest</h5>
+                        <p class="text-muted small mb-3" id="profileEmail">Not logged in</p>
+                        <button class="btn btn-outline-danger btn-sm w-100" id="accountLogoutBtn">
+                            <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+                <div class="list-group mt-3 dash-tabs">
+                    <a href="#overview" class="list-group-item list-group-item-action active" data-bs-toggle="tab" data-bs-target="#tabOverview"><i class="fa-solid fa-gauge me-2"></i>Overview</a>
+                    <a href="#profile" class="list-group-item list-group-item-action" data-bs-toggle="tab" data-bs-target="#tabProfile"><i class="fa-solid fa-id-card me-2"></i>My Profile</a>
+                    <a href="#bookings" class="list-group-item list-group-item-action" data-bs-toggle="tab" data-bs-target="#tabBookings"><i class="fa-solid fa-ticket me-2"></i>My Bookings</a>
+                    <a href="#wishlist" class="list-group-item list-group-item-action" data-bs-toggle="tab" data-bs-target="#tabWishlist"><i class="fa-solid fa-heart me-2"></i>Wishlist</a>
+                    <a href="#recent" class="list-group-item list-group-item-action" data-bs-toggle="tab" data-bs-target="#tabRecent"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recently Viewed</a>
+                    <a href="#settings" class="list-group-item list-group-item-action" data-bs-toggle="tab" data-bs-target="#tabSettings"><i class="fa-solid fa-gear me-2"></i>Settings</a>
+                </div>
+            </div>
+
+            <!-- Tab content -->
+            <div class="col-lg-9">
+                <div class="tab-content">
+
+                    <!-- OVERVIEW -->
+                    <div class="tab-pane fade show active" id="tabOverview">
+                        <div class="row g-3 mb-4" id="statsRow">
+                            <div class="col-6 col-md-3">
+                                <div class="stat-card"><div class="stat-icon" style="background:#1450a8"><i class="fa-solid fa-ticket"></i></div><div><h4 class="mb-0" id="statTotal">0</h4><small class="text-muted">Total Bookings</small></div></div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="stat-card"><div class="stat-icon" style="background:#16a34a"><i class="fa-solid fa-plane-departure"></i></div><div><h4 class="mb-0" id="statUpcoming">0</h4><small class="text-muted">Upcoming Trips</small></div></div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="stat-card"><div class="stat-icon" style="background:#6d28d9"><i class="fa-solid fa-circle-check"></i></div><div><h4 class="mb-0" id="statConfirmed">0</h4><small class="text-muted">Confirmed</small></div></div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="stat-card"><div class="stat-icon" style="background:#dc2626"><i class="fa-solid fa-circle-xmark"></i></div><div><h4 class="mb-0" id="statCancelled">0</h4><small class="text-muted">Cancelled</small></div></div>
+                            </div>
                         </div>
-                        <div id="profileGuest" class="d-none">
-                            <div class="avatar-circle"><i class="fa-solid fa-user"></i></div>
-                            <h4 class="fw-bold">Guest User</h4>
-                            <p class="text-muted">Login to view your profile and sync your bookings.</p>
-                            <a href="login.html" class="btn btn-primary">Login</a>
-                            <a href="signup.html" class="btn btn-outline-primary ms-2">Signup</a>
+                        <div class="card shadow-sm border-0 mb-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recent Bookings</h5>
+                                <div id="overviewBookings"></div>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-heart me-2"></i>Wishlist Preview</h5>
+                                <div class="row" id="overviewWishlist"></div>
+                                <div id="overviewWishEmpty" class="empty-state d-none"><i class="fa-regular fa-heart"></i><p class="mb-0">Your wishlist is empty.</p></div>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- PROFILE -->
+                    <div class="tab-pane fade" id="tabProfile">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-id-card me-2"></i>My Profile</h5>
+                                <form id="profileForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="profileNameInput">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Email</label>
+                                            <input type="email" class="form-control" id="profileEmailInput" disabled>
+                                            <small class="text-muted">Email cannot be changed.</small>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Mobile Number</label>
+                                            <input type="tel" class="form-control" id="profileMobileInput">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Profile Photo</label>
+                                            <input type="file" class="form-control" id="profilePhotoInput" accept="image/*">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3" id="photoPreviewWrap" style="display:none">
+                                        <img id="photoPreview" src="" alt="Preview" class="rounded-circle" style="width:80px;height:80px;object-fit:cover" loading="lazy" decoding="async">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-2"></i>Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOOKINGS -->
+                    <div class="tab-pane fade" id="tabBookings">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-ticket me-2"></i>All Bookings</h5>
+                                <div id="accountBookingsTable"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WISHLIST -->
+                    <div class="tab-pane fade" id="tabWishlist">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-heart me-2"></i>My Wishlist</h5>
+                                    <button class="btn btn-sm btn-outline-danger" id="clearWishlistBtn" style="display:none">Clear All</button>
+                                </div>
+                                <div class="row" id="wishlistGrid"></div>
+                                <div id="wishlistEmpty" class="empty-state d-none">
+                                    <i class="fa-regular fa-heart"></i>
+                                    <h5>Your wishlist is empty</h5>
+                                    <p>Tap the heart icon on any destination or package to save it here.</p>
+                                    <a href="destination.html" class="btn btn-primary">Explore Destinations</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RECENTLY VIEWED -->
+                    <div class="tab-pane fade" id="tabRecent">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recently Viewed Destinations</h5>
+                                <div class="row" id="recentlyViewedGrid"></div>
+                                <div id="recentEmpty" class="empty-state d-none">
+                                    <i class="fa-solid fa-map"></i>
+                                    <p class="mb-0">No recently viewed destinations yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SETTINGS -->
+                    <div class="tab-pane fade" id="tabSettings">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-gear me-2"></i>Settings</h5>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Theme</label>
+                                    <div class="btn-group" role="group">
+                                        <button class="btn btn-outline-primary active" id="themeLightBtn"><i class="fa-solid fa-sun me-1"></i> Light</button>
+                                        <button class="btn btn-outline-primary" id="themeDarkBtn"><i class="fa-solid fa-moon me-1"></i> Dark</button>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h6 class="fw-bold mb-2">Demo Data</h6>
+                                <p class="text-muted small">All data (bookings, wishlist, profile) is stored in your browser's LocalStorage for demo purposes.</p>
+                                <button class="btn btn-outline-danger btn-sm" id="clearDataBtn"><i class="fa-solid fa-trash me-1"></i>Clear All Demo Data</button>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
-
-        <!-- Recently Viewed -->
-        <div class="row justify-content-center mb-4">
-            <div class="col-lg-10">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recently Viewed Destinations</h5>
-                        <div class="row" id="recentlyViewedGrid"></div>
-                        <div id="recentEmpty" class="empty-state d-none">
-                            <i class="fa-solid fa-map"></i>
-                            <p class="mb-0">No recently viewed destinations yet. Explore destinations to see them here!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Booking History -->
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-ticket me-2"></i>My Bookings</h5>
-                        <div id="bookingHistoryTable"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </div>
+
+    <!-- Footer Start -->
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-plane-departure me-2"></i>GoVibez</h5>
+                    <p class="small">Your trusted travel partner for affordable and memorable trips across India.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="destination.html">Destinations</a></li>
+                        <li class="mb-2"><a href="packages.html">Packages</a></li>
+                        <li class="mb-2"><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="text-white fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="booking.html">My Bookings</a></li>
+                        <li class="mb-2"><a href="account.html">My Account</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-warning"></i>123 Travel Street, Mumbai, India</li>
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>+91 98765 43210</li>
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-warning"></i>support@govibez.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-clock me-2 text-warning"></i>Mon - Sat: 9 AM - 7 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center small mb-0">&copy; 2026 GoVibez Travel. All rights reserved. | Demo project - data stored locally.</p>
+        </div>
+    </footer>
+    <!-- Footer End -->
 
     <!-- Back to Top -->
     <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
-
     <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
     <script src="js/validation.js"></script>
-    <script src="js/booking.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/wishlist.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/receipt.js"></script>
     <script src="js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const session = Auth.getSession();
+
+            // Sidebar profile
             if (session) {
-                document.getElementById("profileLoggedIn").classList.remove("d-none");
-                document.getElementById("profileGuest").classList.add("d-none");
+                document.getElementById("profileInitial").textContent = session.name.charAt(0).toUpperCase();
                 document.getElementById("profileName").textContent = session.name;
                 document.getElementById("profileEmail").textContent = session.email;
-                document.getElementById("profileMobile").textContent = session.mobile || "Not provided";
-                document.getElementById("profileInitial").textContent = session.name.charAt(0).toUpperCase();
-
-                document.getElementById("accountLogoutBtn").addEventListener("click", function () {
-                    Auth.logout();
-                    showToast("You have been logged out.", "info");
-                    setTimeout(function () { window.location.reload(); }, 600);
-                });
+                document.getElementById("profileNameInput").value = session.name;
+                document.getElementById("profileEmailInput").value = session.email;
+                document.getElementById("profileMobileInput").value = session.mobile || "";
             } else {
-                document.getElementById("profileLoggedIn").classList.add("d-none");
-                document.getElementById("profileGuest").classList.remove("d-none");
+                document.getElementById("guestNotice").classList.remove("d-none");
             }
 
-            // Recently viewed empty state
+            // Stats
+            const bookings = Booking.getBookings();
+            const today = new Date().toISOString().split("T")[0];
+            const upcoming = bookings.filter(function (b) { return b.status === "Confirmed" && b.travelDate >= today; }).length;
+            const confirmed = bookings.filter(function (b) { return b.status === "Confirmed"; }).length;
+            const cancelled = bookings.filter(function (b) { return b.status === "Cancelled"; }).length;
+            document.getElementById("statTotal").textContent = bookings.length;
+            document.getElementById("statUpcoming").textContent = upcoming;
+            document.getElementById("statConfirmed").textContent = confirmed;
+            document.getElementById("statCancelled").textContent = cancelled;
+
+            // Recent bookings preview (top 3)
+            const recent = bookings.slice(0, 3);
+            const ov = document.getElementById("overviewBookings");
+            if (recent.length === 0) {
+                ov.innerHTML = '<div class="empty-state"><i class="fa-solid fa-ticket"></i><p class="mb-2">No bookings yet.</p><a href="packages.html" class="btn btn-primary btn-sm">Explore Packages</a></div>';
+            } else {
+                ov.innerHTML = "<div class='table-responsive'><table class='table table-sm align-middle'><thead><tr><th>ID</th><th>Destination</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>" +
+                    recent.map(function (b) {
+                        return "<tr><td><strong>" + escapeHtml(b.id) + "</strong></td><td>" + escapeHtml(b.destination) + "</td><td>" + b.travelDate + "</td><td>₹" + Number(b.totalAmount).toLocaleString("en-IN") + "</td><td><span class='badge " + (b.status === "Confirmed" ? "bg-success" : "bg-danger") + "'>" + b.status + "</span></td></tr>";
+                    }).join("") + "</tbody></table></div>";
+            }
+
+            // Overview wishlist preview
+            const wishItems = Wishlist.getAll().slice(0, 3);
+            const ovw = document.getElementById("overviewWishlist");
+            if (wishItems.length === 0) {
+                document.getElementById("overviewWishEmpty").classList.remove("d-none");
+            } else {
+                wishItems.forEach(function (item) {
+                    const isDest = item.type === "destination";
+                    const obj = isDest ? getDestinationById(item.id) : getPackageById(item.id);
+                    if (!obj) return;
+                    const link = isDest ? "destination-details.html?id=" + obj.id : "package-details.html?id=" + obj.id;
+                    ovw.insertAdjacentHTML("beforeend",
+                        "<div class='col-4 text-center mb-2'><a href='" + link + "' class='text-decoration-none'>" +
+                        "<img src='" + obj.image + "' class='rounded-3 w-100 mb-1' style='height:80px;object-fit:cover' alt='" + escapeHtml(obj.name) + "' loading='lazy' decoding='async'>" +
+                        "<small class='text-muted d-block text-truncate'>" + escapeHtml(obj.name) + "</small></a></div>");
+                });
+            }
+
+            // Full bookings table + wishlist grid
+            Booking.renderBookingsTable("accountBookingsTable");
+            renderWishlistTab();
+            document.getElementById("clearWishlistBtn").style.display = Wishlist.count() > 0 ? "inline-block" : "none";
+
+            // Recently viewed empty check
             setTimeout(function () {
                 const grid = document.getElementById("recentlyViewedGrid");
-                if (grid && grid.children.length === 0) {
-                    document.getElementById("recentEmpty").classList.remove("d-none");
-                }
+                if (grid && grid.children.length === 0) document.getElementById("recentEmpty").classList.remove("d-none");
             }, 300);
+
+            // Deep-link to a tab via hash (#wishlist, #bookings etc.)
+            const hash = window.location.hash.replace("#", "");
+            if (hash && document.getElementById("tab" + hash.charAt(0).toUpperCase() + hash.slice(1))) {
+                const tabBtn = document.querySelector("[data-bs-target='#tab" + hash.charAt(0).toUpperCase() + hash.slice(1) + "']");
+                if (tabBtn) new bootstrap.Tab(tabBtn).show();
+            }
+
+            /* ---- Profile form ---- */
+            document.getElementById("profileForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("profileNameInput").value;
+                const mobile = document.getElementById("profileMobileInput").value;
+                if (!Validator.isRequired(name)) { showToast("Name cannot be empty.", "warning"); return; }
+                if (mobile && !Validator.isMobile(mobile)) { showToast("Please enter a valid 10-digit mobile number.", "warning"); return; }
+                const res = Auth.updateProfile(name, mobile);
+                if (res.success) {
+                    document.getElementById("profileName").textContent = name;
+                    document.getElementById("profileInitial").textContent = name.charAt(0).toUpperCase();
+                    Auth.renderNavUser();
+                    showToast(res.message, "success");
+                } else {
+                    showToast(res.message, "danger");
+                }
+            });
+
+            /* ---- Photo preview (demo - stores dataURL in session) ---- */
+            document.getElementById("profilePhotoInput").addEventListener("change", function (e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (!file.type.startsWith("image/")) { showToast("Please select an image file.", "warning"); return; }
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    document.getElementById("photoPreview").src = ev.target.result;
+                    document.getElementById("photoPreviewWrap").style.display = "block";
+                    if (Auth.getSession()) {
+                        const s = Auth.getSession();
+                        s.photo = ev.target.result;
+                        localStorage.setItem("cc_session", JSON.stringify(s));
+                        document.getElementById("profileInitial").textContent = "";
+                        const av = document.querySelector(".avatar-circle");
+                        if (av) av.innerHTML = "<img src='" + ev.target.result + "' class='rounded-circle w-100 h-100' style='object-fit:cover' loading='lazy' decoding='async'>";
+                    }
+                    showToast("Profile photo updated (demo).", "success");
+                };
+                reader.readAsDataURL(file);
+            });
+
+            /* ---- Clear wishlist ---- */
+            document.getElementById("clearWishlistBtn").addEventListener("click", function () {
+                Wishlist.clear();
+                renderWishlistTab();
+                document.getElementById("clearWishlistBtn").style.display = "none";
+                syncWishlistButtons();
+                showToast("Wishlist cleared.", "info");
+            });
+
+            /* ---- Theme buttons in settings ---- */
+            document.getElementById("themeLightBtn").addEventListener("click", function () { Theme.set("light"); syncThemeBtns(); });
+            document.getElementById("themeDarkBtn").addEventListener("click", function () { Theme.set("dark"); syncThemeBtns(); });
+            function syncThemeBtns() {
+                const dark = document.documentElement.getAttribute("data-theme") === "dark";
+                document.getElementById("themeLightBtn").classList.toggle("active", !dark);
+                document.getElementById("themeDarkBtn").classList.toggle("active", dark);
+            }
+            syncThemeBtns();
+
+            /* ---- Logout ---- */
+            document.getElementById("accountLogoutBtn").addEventListener("click", function () {
+                Auth.logout();
+                showToast("You have been logged out.", "info");
+                setTimeout(function () { window.location.href = "index.html"; }, 600);
+            });
+
+            /* ---- Clear demo data ---- */
+            document.getElementById("clearDataBtn").addEventListener("click", function () {
+                if (confirm("This will delete ALL demo data (bookings, users, wishlist, profile). Continue?")) {
+                    Object.keys(localStorage).filter(function (k) { return k.indexOf("cc_") === 0; })
+                        .forEach(function (k) { localStorage.removeItem(k); });
+                    showToast("All demo data cleared.", "info");
+                    setTimeout(function () { window.location.reload(); }, 800);
+                }
+            });
         });
     </script>
 </body>
